@@ -1,4 +1,4 @@
- import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import React, { useEffect, useRef, useState } from 'react'
 import Header from '../../components/Header'
 import ScreenWrapper from '../../components/ScreenWrapper'
@@ -17,16 +17,16 @@ import { Video } from 'expo-av'
 import { createOrUpdatePost } from '../../services/postService'
 
 
-const NewPost = () => {
+const newPost = () => {
 
   const post = useLocalSearchParams();
- // console.log('post: ', post)
+// console.log('post: ', post)
   const { user } = useAuth();
   const bodyRef = useRef("");
   const editorRef = useRef(null);
   const router = useRouter();
   const [loading, setLoading] = useState(false);
-  const [file, setFile] = useState(file);
+  const [file, setFile] = useState(null);
 
   useEffect(() => {
     if (post && post.id) {
@@ -148,10 +148,10 @@ const NewPost = () => {
             </View>
           </View>
           <View style={styles.textEditor}>
-            <RichTextEditor editorRef={editorRef} onChange={body => bodyRef.current = body} />
-          </View>
+          
+          </View> 
           {
-            file && (
+            file && (   
               <View style={styles.file}>
                 {
                   getFileType(file) == 'video' ? (
@@ -202,7 +202,7 @@ const NewPost = () => {
   )
 }
 
-export default NewPost
+export default newPost
 
 const styles = StyleSheet.create({
   container: {
@@ -215,7 +215,7 @@ const styles = StyleSheet.create({
     fontSize: hp(2.5),
     fontWeight: theme.fonts.semibold,
     color: theme.colors.text,
-    textAling: 'center'
+    textAlign: 'center'
   },
   header: {
     flexDirection: 'row',
